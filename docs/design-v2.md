@@ -1,4 +1,4 @@
-# voice-forge — system design v2 (post adversarial review)
+# brand-voice-gen — system design v2 (post adversarial review)
 
 > **Build errata (v1.1, post implementation review):** the build supersedes this doc on
 > four details. (1) Instability trigger is disagreement rate > 20%, not a σ cutoff — σ
@@ -6,12 +6,14 @@
 > n canon afters at max(2σ/√n, 10) — the design's bare 2σ was the wrong standard error.
 > (3) Phase 5 ends with validating AND installing the emitted skill. (4) The edit-depth
 > ratio is pinned: (insertions+deletions) ÷ longer text's word count, via difflib.
+>
+> Project renamed voice-forge → brand-voice-gen at publication.
 
 ## Goal
 A system that builds structured, AI-appropriate brand-voice skills for a company through interaction with a user. End state: an emitted, installable brand-voice skill folder. Pitch: **measured diagnosis + repeatability across clients** — examples are co-produced with the user, not manufactured for them.
 
 ## The shape (unchanged)
-- A **skill** (`voice-forge`) orchestrating in the main loop (calibration + approval are interactive; subagents can't talk to the user).
+- A **skill** (`brand-voice-gen`) orchestrating in the main loop (calibration + approval are interactive; subagents can't talk to the user).
 - **One subagent: footprint researcher** (fan-out reading, returns evidence pack).
 - Versioned scoring rubric as a reference file + emission templates.
 - **File discipline:** every phase writes its output to disk on completion; Phase 5 assembles from files only, never from conversation memory.
@@ -75,7 +77,7 @@ Assembly from phase files. Honest about generation: tone-by-channel prose and le
 Quarterly re-run is a **paired comparison**: re-score the *original* corpus alongside the new one in the same run with the pinned rubric — model and corpus effects cancel; report deltas against recorded σ. Never per-surface drift claims at n≈5. Named owner and cadence set at emission (operator service vs client-run).
 
 ## Positioning (revised, fair)
-The existing brand-voice plugin's `generate-guidelines` accepts pasted documents with zero MCP auth and, with `enforce-voice`, already covers on-brand generation. voice-forge's genuinely novel surface: **portable installable skill artifact + numeric diagnosis with a measured noise floor + calibration-first interaction + red-line capture with edit-depth enforcement.** Where internal platforms are connected, the plugin's discover-brand agent slots in as a Phase 1b feeder rather than being rebuilt.
+The existing brand-voice plugin's `generate-guidelines` accepts pasted documents with zero MCP auth and, with `enforce-voice`, already covers on-brand generation. brand-voice-gen's genuinely novel surface: **portable installable skill artifact + numeric diagnosis with a measured noise floor + calibration-first interaction + red-line capture with edit-depth enforcement.** Where internal platforms are connected, the plugin's discover-brand agent slots in as a Phase 1b feeder rather than being rebuilt.
 
 ## Time budget (honest)
 ~60–75 min of user time: kickoff 5–10, calibration 30–40, examples 20–25. Research runs unattended. Still a fraction of hand-curating a skill file; the pitch is the diagnosis and the repeatability, not "45 minutes."
