@@ -23,6 +23,15 @@ ln -s "$(pwd)" ~/.claude/skills/brand-voice-gen
 New sessions pick it up automatically. No agent install needed — the researcher runs as a
 general-purpose subagent from `agents/footprint-researcher.md`.
 
+### Where it loads
+
+- **Local Claude Code sessions** (CLI or desktop, any project) read `~/.claude/skills/`;
+  symlinked skill directories are supported.
+- **Cowork and cloud sessions (including routines) do NOT read `~/.claude/skills/`.**
+  Enable the skill for your claude.ai account (Desktop app sidebar → Customize, or the
+  skills settings on claude.ai), or for cloud sessions commit it to the target repo's
+  `.claude/skills/`.
+
 The pipeline installs its *output* too (Phase 5 symlinks `<slug>-voice/` into
 `~/.claude/skills/` or the client project's `.claude/skills/` — it asks which).
 

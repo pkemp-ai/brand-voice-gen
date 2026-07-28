@@ -4,12 +4,14 @@ description: >
   Builds an installable brand-voice skill for a company from its public footprint plus a
   calibration session with the user. Researches the company's site, scores the writing on a
   versioned six-dimension rubric, calibrates targets with the user, captures red-line edits
-  on co-produced examples, and emits a complete <company>-voice skill folder. Use when the
-  user wants to build, create, or generate a brand voice skill for a company or client, says
-  "run brand-voice-gen", "build a voice skill for <domain>", "make a brand voice skill", or wants
-  an AI-ready voice spec built from a company's website. Not for applying an existing brand
-  voice to copy (use that company's emitted voice skill), one-off copywriting, or visual
-  identity work.
+  on co-produced examples, and emits a complete <company>-voice skill folder. Use whenever
+  the user wants to build, create, generate, or set up a brand voice skill, brand voice
+  file, brand voice system, voice profile, voice spec, or brand voice guidelines for a
+  company or client — "use the brand-voice-gen skill", "create a brand voice file for
+  <company>", "build a voice skill for <domain>", "make a brand voice skill", "run
+  brand-voice-gen" — or wants an AI-ready voice spec built from a company's website or
+  public footprint. Not for applying an existing brand voice to copy (use that company's
+  emitted voice skill), one-off copywriting, or visual identity work.
 metadata:
   version: v1.1
   rubric: rubric-v1
