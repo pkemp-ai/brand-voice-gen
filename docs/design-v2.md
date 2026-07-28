@@ -8,6 +8,13 @@
 > ratio is pinned: (insertions+deletions) ÷ longer text's word count, via difflib.
 >
 > Project renamed voice-forge → brand-voice-gen at publication.
+>
+> **v1.2:** plain-language conversation layer (jargon and statistics stay in files;
+> chat speaks anchor labels + high/medium/low confidence). Two-beat kickoff with
+> loved/hated homework gathered during research; maintenance owner/cadence moved to
+> Phase 5; canary mechanism disclosed at kickoff (drafts stay secret); kill list
+> reviewed bulk-with-exceptions; 2–4 example channels natively (3 drafts/channel in
+> round 1 when only 2).
 
 ## Goal
 A system that builds structured, AI-appropriate brand-voice skills for a company through interaction with a user. End state: an emitted, installable brand-voice skill folder. Pitch: **measured diagnosis + repeatability across clients** — examples are co-produced with the user, not manufactured for them.

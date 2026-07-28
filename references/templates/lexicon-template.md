@@ -34,5 +34,6 @@ commodity phrase", "user-banned", etc.}} |
 patterns — listed so future edits don't strip them}}
 
 Provenance: seeded from footprint vocabulary extraction ({{date}}), observed LLM-tells,
-competitor-overlap phrases, and the user's loved/hated pieces. Approved item-by-item in
-calibration.
+competitor-overlap phrases, and the user's loved/hated pieces. Must-use, preferred, and
+avoid tables confirmed item-by-item in calibration; the hard-filter ("Never") list was
+approved as a bulk review with exception rescues, recorded with reasons.

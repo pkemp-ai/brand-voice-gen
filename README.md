@@ -41,8 +41,10 @@ In any Claude Code session:
 
 > build a brand voice skill for acme.com
 
-or invoke `/brand-voice-gen`. Have ready: 3–5 pieces of writing you love, 1–2 you hate, a
-competitor list, and answers to whose voice / regulated-or-not / who owns the skill.
+or invoke `/brand-voice-gen`. It asks a short batch of questions (whose voice, whether
+your current site sounds the way you want, regulated-or-not, competitors, channels, who
+has final say), then researches on its own while you gather 3–5 pieces of writing you
+love and 1–2 you hate — those are required before target-setting starts.
 
 ## What it emits
 
@@ -77,5 +79,9 @@ references/templates/           # emission templates
 - AI text is never silent source material. Generated drafts enter examples only as
   "before"; an "after" becomes canon only past an edit-depth gate. Ship gate requires
   ≥2 shipped human pieces.
-- Canary drafts (deliberate violations) defend the approval loop against rubber-stamping.
+- Canary drafts (deliberate violations) defend the approval loop against rubber-stamping;
+  the mechanism is disclosed at kickoff, the specific drafts are not.
+- Plain in chat, precise on disk: the conversation assumes a non-technical marketer
+  (no σ, no jargon — anchor labels and high/medium/low confidence); full statistics
+  live in the phase files and profile.yaml, shown on request.
 - Design doc + adversarial review history: session of 2026-07-28.

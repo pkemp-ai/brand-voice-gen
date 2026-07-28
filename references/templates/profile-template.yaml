@@ -4,7 +4,7 @@
 
 company: {{slug}}
 built: {{date}}
-builder: brand-voice-gen v1
+builder: brand-voice-gen {{builder_version — from the generator's SKILL.md metadata}}
 rubric: rubric-v1            # anchors shipped in references/rubric-v1.md
 scorer_model: {{model_id}}   # pinned — drift checks must use the same rubric version
                              # and report if the model differs
@@ -67,8 +67,8 @@ reconciliation:
   adjustments: [{{"dimension: target moved X -> Y because user edits disagreed"}}]
 
 maintenance:
-  drift_owner: {{who — from kickoff Q6}}
-  cadence: {{cadence — from kickoff Q6; default quarterly}}
+  drift_owner: {{who — confirmed at packaging (Phase 5); default: the editor-in-chief}}
+  cadence: {{cadence — confirmed at packaging (Phase 5); default quarterly}}
   archived_corpus: {{path to brand-voice-gen-work/<slug>/ — keep it; drift checks re-score it}}
   procedure: >
     Paired re-score: score the ORIGINAL corpus (archived in the work dir) and a fresh
