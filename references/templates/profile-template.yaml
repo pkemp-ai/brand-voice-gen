@@ -1,0 +1,77 @@
+# {{company}} voice profile — built by brand-voice-gen
+# Numbers are meaningless without their n and σ. Never quote a value from here
+# without both.
+
+company: {{slug}}
+built: {{date}}
+builder: brand-voice-gen v1
+rubric: rubric-v1            # anchors shipped in references/rubric-v1.md
+scorer_model: {{model_id}}   # pinned — drift checks must use the same rubric version
+                             # and report if the model differs
+
+corpus:
+  passages_scored: {{n}}
+  passages_demoted: {{n_demoted}}   # likely-AI or boilerplate; negative evidence only
+  surfaces:
+    {{surface}}: {{n}}
+  home_register: {{surface}}
+  language: {{lang}}
+  low_confidence: {{true|false}}    # thin-footprint gate result
+  disowned_footprint: {{true|false}} # if true, observed values are diagnosis only
+
+noise_floor:
+  method: two-pass shuffled rescore; sigma = stdev(pass1 - pass2)/sqrt(2)
+  sigma:
+    formality: {{s}}
+    playfulness: {{s}}
+    warmth: {{s}}
+    directness: {{s}}
+    tech_depth: {{s}}
+    energy: {{s}}
+  disagreement_rate:            # fraction of passages where pass1 != pass2
+    formality: {{r}}
+    playfulness: {{r}}
+    warmth: {{r}}
+    directness: {{r}}
+    tech_depth: {{r}}
+    energy: {{r}}
+  unstable: [{{dimensions with disagreement rate > 0.20 — thresholds x1.5}}]
+
+# offset = median(canon example scores on the runtime model) - target, per dimension.
+# The emitted self-check judges drafts against target + offset. Re-derive on model change.
+runtime_offsets:
+  derived_on: {{model_id}} at {{date}}
+  formality: {{+/-v}}
+  playfulness: {{+/-v}}
+  warmth: {{+/-v}}
+  directness: {{+/-v}}
+  tech_depth: {{+/-v}}
+  energy: {{+/-v}}
+
+# observed = home-register median. target = calibrated with the user (Phase 3),
+# reconciled against approved examples (Phase 4). delta_reason = the user's words.
+dimensions:
+  formality:   { observed: {{v}}, iqr: {{v}}, n: {{n}}, target: {{v}}, delta_reason: "{{...}}" }
+  playfulness: { observed: {{v}}, iqr: {{v}}, n: {{n}}, target: {{v}}, delta_reason: "{{...}}" }
+  warmth:      { observed: {{v}}, iqr: {{v}}, n: {{n}}, target: {{v}}, delta_reason: "{{...}}" }
+  directness:  { observed: {{v}}, iqr: {{v}}, n: {{n}}, target: {{v}}, delta_reason: "{{...}}" }
+  tech_depth:  { observed: {{v}}, iqr: {{v}}, n: {{n}}, target: {{v}}, delta_reason: "{{...}}" }
+  energy:      { observed: {{v}}, iqr: {{v}}, n: {{n}}, target: {{v}}, delta_reason: "{{...}}" }
+
+# offsets from home register, per surface — this is tone-flex, not inconsistency
+per_surface_offsets:
+  {{surface}}: { formality: {{+/-v}}, energy: {{+/-v}} }   # only dimensions that differ
+
+reconciliation:
+  ran: {{date}}
+  adjustments: [{{"dimension: target moved X -> Y because user edits disagreed"}}]
+
+maintenance:
+  drift_owner: {{who — from kickoff Q6}}
+  cadence: {{cadence — from kickoff Q6; default quarterly}}
+  archived_corpus: {{path to brand-voice-gen-work/<slug>/ — keep it; drift checks re-score it}}
+  procedure: >
+    Paired re-score: score the ORIGINAL corpus (archived in the work dir) and a fresh
+    corpus in the same run, same rubric version. Report deltas between the two fresh
+    scorings of old-vs-new content — model and corpus effects cancel. Flag only deltas
+    > 2 sigma (x1.5 for unstable dimensions). Never per-surface drift claims at n < 8.

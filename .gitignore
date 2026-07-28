@@ -1,0 +1,5 @@
+.DS_Store
+
+# per-company work products never belong in this repo
+brand-voice-gen-work/
+*-voice/
