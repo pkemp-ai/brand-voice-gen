@@ -205,7 +205,9 @@ mapping), and show raw statistics only if asked.
    EACH scored passage's six-score vector. If no single passage is within 2 anchor steps
    on at least 4 of 6 dimensions, warn plainly: "Nothing you've published sounds like
    this combination — it may be hard to hit consistently. The example round will
-   stress-test it. Keep it anyway?" Capture the answer.
+   stress-test it. Keep it anyway?" Capture the answer. If the check PASSES, report at
+   most one plain line — "your targets aren't a stretch; <passage> already writes this
+   way" — never the vectors, the scores, or the check's name. Silence is also fine.
 4. **We-are / we-are-not pairs** (4–7), one at a time — these are the anchor of the
    whole voice, so they stay item-by-item. Seed from loved pieces + highest-signal clean
    passages. Every pair arrives with a recommendation and its source quote; the user
