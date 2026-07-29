@@ -79,8 +79,11 @@ references/templates/           # emission templates
 - AI text is never silent source material. Generated drafts enter examples only as
   "before"; an "after" becomes canon only past an edit-depth gate. Ship gate requires
   ≥2 shipped human pieces.
-- Canary drafts (deliberate violations) defend the approval loop against rubber-stamping;
-  the mechanism is disclosed at kickoff, the specific drafts are not.
+- No planted errors, ever — every draft is a genuine attempt. After each review round
+  the builder runs its own kill-list and we-are-not checks against its drafts and openly
+  surfaces anything the user missed. Rubber-stamping is structurally blocked anyway: an
+  approved-untouched draft never becomes a teaching example (edit-depth gate), so
+  approve-everything cannot ship.
 - Plain in chat, precise on disk: the conversation assumes a non-technical marketer
   (no σ, no jargon — anchor labels and high/medium/low confidence); full statistics
   live in the phase files and profile.yaml, shown on request.

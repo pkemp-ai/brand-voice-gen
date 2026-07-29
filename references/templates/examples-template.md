@@ -9,7 +9,7 @@ Canon = usable as positive voice evidence. Non-canon pairs exist for their diffs
 ## Pairs
 
 ### {{pair_id}} — {{channel}}
-- **source:** generated | shipped | canary
+- **source:** generated | shipped
 - **canon:** yes | no {{no = edit below depth floor; diff evidence only}}
 - **before:**
   > {{draft as generated, or original passage}}
@@ -31,7 +31,9 @@ Canon = usable as positive voice evidence. Non-canon pairs exist for their diffs
 - **text:**
   > {{the piece}}
 
-## Canary log (build-session record)
+## Self-scan log (build-session record)
 
-{{n}} canaries presented, {{n}} caught, {{n}} missed-then-shown. Missed canaries:
-{{which violation slipped through — this is a known blind spot to watch in review}}
+After each review round, the builder ran its own kill-list and we-are-not checks
+against its drafts. {{n}} flags total: {{n}} caught by the user unaided, {{n}} surfaced
+by the scan. Scan-surfaced flags: {{which rule, which draft — known blind spots to
+watch in future reviews}}

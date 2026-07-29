@@ -9,6 +9,12 @@
 >
 > Project renamed voice-forge → brand-voice-gen at publication.
 >
+> **v1.3:** canary drafts REMOVED (user decision from live client use: planted errors
+> read as a gotcha, even disclosed). Replaced with an open self-scan — after each
+> review round the builder runs the kill-list/we-are-not checks on its own drafts and
+> discloses hits as its own misses. Rubber-stamping remains structurally defended by
+> the edit-depth gate + ship gate: approve-everything cannot ship.
+>
 > **v1.2:** plain-language conversation layer (jargon and statistics stay in files;
 > chat speaks anchor labels + high/medium/low confidence). Two-beat kickoff with
 > loved/hated homework gathered during research; maintenance owner/cadence moved to

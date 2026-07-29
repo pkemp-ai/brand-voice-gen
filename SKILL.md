@@ -13,7 +13,7 @@ description: >
   public footprint. Not for applying an existing brand voice to copy (use that company's
   emitted voice skill), one-off copywriting, or visual identity work.
 metadata:
-  version: v1.2
+  version: v1.3
   rubric: rubric-v1
   design: v2 + build errata (docs/design-v2.md)
 ---
@@ -34,7 +34,7 @@ front.
    the "before", or as an "after" that cleared the edit-depth gate (Phase 4). The user's
    correction *diff* is the payload; unedited AI text is never canon.
 2. **Score-comparison thresholds derive from the measured noise floor (σ).** Fixed design
-   constants — the edit-depth floor, canary rate, ship gate — are design choices and are
+   constants — the edit-depth floor and ship gate — are design choices and are
    labeled as such where they appear. Scoring is rubric-constrained and versioned, not
    "deterministic"; per-passage scores snap to anchors and finer resolution comes only
    from aggregation.
@@ -104,10 +104,6 @@ leads it, then the questions; question tool if available, else numbered):
    tone-by-channel entry either way.
 6. **Who's the final word on how this voice reads — the editor-in-chief?** That person
    is the skill owner in the emitted frontmatter.
-
-Also disclose the canary mechanism now, plainly: "One heads-up for the example round
-later: a few drafts will include one deliberate miss. It keeps the review honest — I
-won't say which drafts." (Which drafts stay secret; the mechanism does not.)
 
 **Beat 2 — homework, in parallel with research:** "While I research your public
 content, gather 3–5 pieces of writing you love (yours or anyone's, any format) and 1–2
@@ -230,15 +226,15 @@ chosen, since 6 raw drafts leaves too little margin for the ship gate once the
 edit-depth gate filters them. Round 2 = 1 per channel, informed by Round 1's edits.
 Present one at a time: approve / edit / reject.
 
-- **Canaries** (design constant: ~1 in 3 drafts; mechanism was disclosed at kickoff,
-  which drafts stay secret). A canary carries exactly one deliberate violation: a
-  kill-list term, a we-are-not crossing, or one dimension pushed a full anchor step off
-  target. If the user catches and edits a canary, it's a normal pair (canon-eligible
-  through the same gate). If the user approves a canary untouched: pause and say
-  plainly, "This one had the planted miss — here it is: <violation>. Let's redo this
-  one." Regenerate THAT ONE draft with a different violation — the round's other drafts
-  stand, and the redo adds one draft to the count. Log catches AND misses (which
-  violation slipped) in `04-pairs.md`.
+- **Every draft is a genuine attempt — never plant errors.** No canaries, no deliberate
+  misses, no traps. The honest attention-check is the **open self-scan**: after each
+  round's reviews, run the emitted skill's own always-on checks (kill-list scan,
+  we-are-not scan) against your OWN drafts and surface anything the user didn't catch,
+  plainly and as your miss, not theirs: "My own check flags the opener of B2 —
+  '<quote>' is the generic-AI open your rules ban. Cut it or keep it?" Their reaction
+  becomes a normal pair through the same gates. Log each flag in `04-pairs.md` with
+  who caught it (user vs scan). If the scan repeatedly catches what the user didn't,
+  suggest gently slowing the review — never scold.
 - **Edit-depth gate** (design constant: 0.15). Changed-token ratio = (words inserted +
   words deleted) ÷ word count of the longer of draft/edit, computed with Python
   `difflib.SequenceMatcher` over word lists (authoritative; `git diff --word-diff` only
@@ -251,7 +247,7 @@ Present one at a time: approve / edit / reject.
 - **Storage format** (in `04-pairs.md`, exactly per
   [templates/examples-template.md](references/templates/examples-template.md)):
   before + diff + why (the user's words) + after + `canon: yes/no` +
-  `source: generated | shipped | canary`.
+  `source: generated | shipped`.
 - **Rejections are data.** Capture a why per rejection; two rejections on the same
   dimension → return to Phase 3 for that dimension.
 - **Loved pieces** from kickoff homework become canon exemplars (afters without
